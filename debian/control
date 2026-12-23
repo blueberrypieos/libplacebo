@@ -1,0 +1,29 @@
+Source: libplacebo
+Section: community/libs
+Priority: optional
+Maintainer: Maxwell <maxwell@blueberrypieos.com>
+Build-Depends: pietoolchain-host (>= 0.3.5), pietoolchain-sdk (>= 0.3.6),
+ meson (>= 1.3), ninja-build:native, pkgconf:native, python3:native,
+ python3-jinja2:native, glslang-dev (>= 16.6.0+ds1-1),
+ libvulkan-dev (>= 1.4.363.0+ds1-1), vulkan-headers (>= 1.4.363.0+ds1-1)
+Standards-Version: 4.7.4
+Homepage: https://libplacebo.org
+Vcs-Git: https://github.com/blueberrypieos/libplacebo.git -b blueberry-pie-os/latest
+Vcs-Browser: https://github.com/blueberrypieos/libplacebo
+Rules-Requires-Root: no
+
+Package: libplacebo387
+Architecture: darwin-arm64
+Depends: libcxx (>= 0-3), libsystem (>= 1356-3),
+ libsystem-m (>= 0.8.8-8), libvulkan (>= 1.4.363.0+ds1-1)
+Description: GPU video and image rendering library
+ libplacebo renders video frames and images with Vulkan. It scales, converts
+ colours, maps HDR to the display, removes banding and adds film grain.
+
+Package: libplacebo-dev
+Section: community/libdevel
+Architecture: darwin-arm64
+Depends: libplacebo387 (= ${binary:Version}),
+ libvulkan-dev (>= 1.4.363.0+ds1-1)
+Description: GPU video and image rendering library: development files
+ Headers and pkg-config metadata for building against libplacebo.

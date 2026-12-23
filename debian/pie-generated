@@ -1,0 +1,3 @@
+debian/build/obj/meson-private/libplacebo.pc
+debian/build/obj/src/include/libplacebo/config.h
+debian/build/obj/src/libplacebo.387.dylib

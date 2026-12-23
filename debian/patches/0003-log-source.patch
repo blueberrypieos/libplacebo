@@ -1,0 +1,23 @@
+Description: Build the log functions from debian/src
+ debian/src/log.c has the stack traces of libunwind and execinfo.
+Author: The Blueberry Pie OS Authors
+Forwarded: not-needed
+Last-Update: 2026-12-23
+---
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -1,3 +1,5 @@
++# Modified 2026-12-23: builds debian/src/log.c (LGPL-2.1 section 2(b)).
++
+ ### Common dependencies
+ unwind = dependency('libunwind', required: get_option('unwind'))
+ libexecinfo = cc.find_library('execinfo', required: false)
+@@ -104,7 +106,7 @@ sources = [
+   'glsl/spirv.c',
+   'gpu.c',
+   'gpu/utils.c',
+-  'log.c',
++  '../debian/src/log.c',
+   'options.c',
+   'pl_alloc.c',
+   'pl_string.c',

@@ -1,0 +1,25 @@
+Description: Carry a full second of nanoseconds into the seconds of a timed wait
+ pthread_cond_timedwait() returns EINVAL for 1000000000 nanoseconds.
+Author: The Blueberry Pie OS Authors
+Forwarded: no
+Last-Update: 2026-12-23
+---
+--- a/src/pl_thread_pthread.h
++++ b/src/pl_thread_pthread.h
+@@ -14,6 +14,7 @@
+  * You should have received a copy of the GNU Lesser General Public
+  * License along with libplacebo. If not, see <http://www.gnu.org/licenses/>.
+  */
++/* Modified 2026-12-23: a timed wait never asks for a full second of nanoseconds (LGPL-2.1 section 2(b)). */
+ 
+ #pragma once
+ 
+@@ -107,7 +108,7 @@ static inline int pl_cond_timedwait(pl_c
+     ts.tv_sec  += timeout / 1000000000LLU;
+     ts.tv_nsec += timeout % 1000000000LLU;
+ 
+-    if (ts.tv_nsec > 1000000000L) {
++    if (ts.tv_nsec >= 1000000000L) {
+         ts.tv_nsec -= 1000000000L;
+         ts.tv_sec++;
+     }
